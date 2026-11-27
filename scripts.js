@@ -18,12 +18,13 @@ function lerFoto(foto) {
         
         let desenho = await puter.ai.txt2img("Transforme a pessoa desta foto em um personagem de videogame: contorno preto grosso, cores vivas, meio corpo, mantendo o rosto parecido. Fundo totalmente transparente: sem cenário, sem chão e sem sombra.", 
         {
-            model: "gpt-image-2.5-flare",
+            model: "replicate:openai/gpt-image-2.5-flare",
             provider: "openai",
             input_image: leitor.result,
-            quality: "medium"
+            quality: "medium",
+            providerOptions: {background: "transparent"}
         })
-        console.log(desenho)
+        escolherPersonagem('Você', desenho, '#d0f01c')
     }
 
 
